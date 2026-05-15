@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get your Lovable Clone up and running in 5 minutes!
+Get your Maya - Mecha up and running in 5 minutes!
 
 ## Step 1: Get Your API Keys
 

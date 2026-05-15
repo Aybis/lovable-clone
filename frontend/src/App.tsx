@@ -1,11 +1,37 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
+import Login from './pages/Login';
 import { useCodeGeneration } from './hooks/useCodeGeneration';
 import { PromptInput } from './components/PromptInput';
 import { StreamingOutput } from './components/StreamingOutput';
 import { ConversationHistory } from './components/ConversationHistory';
 import { CostTracker } from './components/CostTracker';
 import { FileViewer } from './components/FileViewer';
+import { LogOut } from 'lucide-react';
 
-function App() {
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="animate-pulse flex flex-col items-center">
+          <div className="h-12 w-12 bg-primary-200 rounded-full mb-4"></div>
+          <div className="h-4 w-24 bg-gray-200 rounded"></div>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!user) {
+    return <Navigate to="/login" />;
+  }
+  
+  return <>{children}</>;
+}
+
+function MainApp() {
+  const { signOut, user } = useAuth();
   const {
     isGenerating,
     currentMessage,
@@ -24,12 +50,26 @@ function App() {
       <header className="bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-3xl font-bold text-primary-600">
-              Lovable Clone
-            </h1>
-            <p className="text-sm text-gray-600">
-              Powered by Claude Agent SDK
-            </p>
+            <div>
+              <h1 className="text-3xl font-bold text-primary-600">
+                Maya - Mecha
+              </h1>
+              <p className="text-sm text-gray-600">
+                Powered by Claude Agent SDK
+              </p>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-600 hidden sm:block">
+                {user?.email}
+              </span>
+              <button 
+                onClick={signOut}
+                className="flex items-center gap-2 text-sm text-gray-600 hover:text-red-600 transition-colors"
+              >
+                <LogOut size={18} />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -131,6 +171,22 @@ function App() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route 
+        path="/*" 
+        element={
+          <ProtectedRoute>
+            <MainApp />
+          </ProtectedRoute>
+        } 
+      />
+    </Routes>
   );
 }
 

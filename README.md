@@ -1,4 +1,4 @@
-# Lovable Clone - AI Code Generator
+# Maya - Mecha - AI Code Generator
 
 A powerful AI-powered code generation platform built with the Claude Agent SDK. Generate complete projects from natural language descriptions with real-time streaming, conversation history, and cost tracking.
 
@@ -39,7 +39,7 @@ A powerful AI-powered code generation platform built with the Claude Agent SDK. 
 
 ```bash
 # Clone the repository (if not already in the directory)
-cd lovable-clone
+cd maya-mecha
 
 # Install root dependencies
 npm install
@@ -104,7 +104,7 @@ npm run dev:frontend  # Frontend runs on http://localhost:5173
 ## Project Structure
 
 ```
-lovable-clone/
+maya-mecha/
 ├── backend/                    # Backend server
 │   ├── src/
 │   │   ├── services/
